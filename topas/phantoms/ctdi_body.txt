@@ -1,0 +1,87 @@
+# 32 cm diameter, 15 cm long PMMA body (CTDI) phantom on the rotation axis,
+# five 1.31 cm bores: centre and four peripheral bores 1 cm below the surface.
+# Each bore holds a 10 cm air cavity standing in for the RaySafe pencil chamber
+# active length; the rest of each bore is PMMA (rods in place).
+# Peripheral positions in IEC: top (12 o'clock, anterior for a supine patient),
+# right, bottom, left as seen from the foot.
+s:Ge/CTDI/Type = "TsCylinder"
+s:Ge/CTDI/Parent = "World"
+s:Ge/CTDI/Material = "G4_PLEXIGLASS"
+d:Ge/CTDI/RMin = 0. cm
+d:Ge/CTDI/RMax = 16. cm
+d:Ge/CTDI/HL = 7.5 cm
+d:Ge/CTDI/TransX = 0. cm
+d:Ge/CTDI/TransY = 0. cm
+d:Ge/CTDI/TransZ = 0. cm
+
+s:Ge/ChCentre/Type = "TsCylinder"
+s:Ge/ChCentre/Parent = "CTDI"
+s:Ge/ChCentre/Material = "G4_AIR"
+d:Ge/ChCentre/RMax = 0.655 cm
+d:Ge/ChCentre/HL = 5. cm
+d:Ge/ChCentre/TransX = 0. cm
+d:Ge/ChCentre/TransY = 0. cm
+
+s:Ge/ChTop/Type = "TsCylinder"
+s:Ge/ChTop/Parent = "CTDI"
+s:Ge/ChTop/Material = "G4_AIR"
+d:Ge/ChTop/RMax = 0.655 cm
+d:Ge/ChTop/HL = 5. cm
+d:Ge/ChTop/TransX = 0. cm
+d:Ge/ChTop/TransY = 15. cm
+
+s:Ge/ChRight/Type = "TsCylinder"
+s:Ge/ChRight/Parent = "CTDI"
+s:Ge/ChRight/Material = "G4_AIR"
+d:Ge/ChRight/RMax = 0.655 cm
+d:Ge/ChRight/HL = 5. cm
+d:Ge/ChRight/TransX = 15. cm
+d:Ge/ChRight/TransY = 0. cm
+
+s:Ge/ChBottom/Type = "TsCylinder"
+s:Ge/ChBottom/Parent = "CTDI"
+s:Ge/ChBottom/Material = "G4_AIR"
+d:Ge/ChBottom/RMax = 0.655 cm
+d:Ge/ChBottom/HL = 5. cm
+d:Ge/ChBottom/TransX = 0. cm
+d:Ge/ChBottom/TransY = -15. cm
+
+s:Ge/ChLeft/Type = "TsCylinder"
+s:Ge/ChLeft/Parent = "CTDI"
+s:Ge/ChLeft/Material = "G4_AIR"
+d:Ge/ChLeft/RMax = 0.655 cm
+d:Ge/ChLeft/HL = 5. cm
+d:Ge/ChLeft/TransX = -15. cm
+d:Ge/ChLeft/TransY = 0. cm
+
+# Dose to air in each cavity. The run generator (scripts/make_runs.py) writes
+# the OutputFile line for each scorer, because each angle needs its own file.
+s:Sc/DCentre/Quantity = "DoseToMedium"
+s:Sc/DCentre/Component = "ChCentre"
+s:Sc/DCentre/OutputType = "csv"
+s:Sc/DCentre/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DCentre/Report = 2 "Sum" "Standard_Deviation"
+
+s:Sc/DTop/Quantity = "DoseToMedium"
+s:Sc/DTop/Component = "ChTop"
+s:Sc/DTop/OutputType = "csv"
+s:Sc/DTop/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DTop/Report = 2 "Sum" "Standard_Deviation"
+
+s:Sc/DRight/Quantity = "DoseToMedium"
+s:Sc/DRight/Component = "ChRight"
+s:Sc/DRight/OutputType = "csv"
+s:Sc/DRight/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DRight/Report = 2 "Sum" "Standard_Deviation"
+
+s:Sc/DBottom/Quantity = "DoseToMedium"
+s:Sc/DBottom/Component = "ChBottom"
+s:Sc/DBottom/OutputType = "csv"
+s:Sc/DBottom/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DBottom/Report = 2 "Sum" "Standard_Deviation"
+
+s:Sc/DLeft/Quantity = "DoseToMedium"
+s:Sc/DLeft/Component = "ChLeft"
+s:Sc/DLeft/OutputType = "csv"
+s:Sc/DLeft/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DLeft/Report = 2 "Sum" "Standard_Deviation"

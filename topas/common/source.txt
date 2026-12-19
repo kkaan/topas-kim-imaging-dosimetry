@@ -1,0 +1,9 @@
+# Point focal spot with a flat angular distribution cut to the collimated field.
+# The collimator include (generated/collimator_<cassette>.txt) sets the cutoffs.
+# One history = one primary photon; scale to dose per mAs with the in-air run.
+s:So/KV/Type = "Beam"
+s:So/KV/Component = "KVFocus"
+s:So/KV/BeamParticle = "gamma"
+s:So/KV/BeamPositionDistribution = "None"
+s:So/KV/BeamAngularDistribution = "Flat"
+i:So/KV/NumberOfHistoriesInRun = 1000000

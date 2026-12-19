@@ -1,0 +1,15 @@
+# World and run control.
+# Coordinates (see docs/coordinates.md): TOPAS x = IEC X (patient left for HFS,
+# viewer's right from the foot), TOPAS y = IEC Z (up), TOPAS z = -IEC Y (away from gantry).
+# Isocentre at the origin. The rotation axis is TOPAS z.
+d:Ge/World/HLX = 1.5 m
+d:Ge/World/HLY = 1.5 m
+d:Ge/World/HLZ = 1.0 m
+s:Ge/World/Material = "G4_AIR"
+b:Ge/World/Invisible = "True"
+
+i:Ts/NumberOfThreads = 0          # 0 = all cores
+i:Ts/ShowHistoryCountAtInterval = 500000
+b:Ts/PauseBeforeQuit = "False"
+i:Ts/Seed = 1
+b:Gr/Enable = "False"

@@ -1,0 +1,62 @@
+# Elekta XVI kV beam and geometry used by every simulation.
+# Values marked PLACEHOLDER must be replaced by measurement before any result is reported.
+
+[beam]
+kvp = 120.0                 # all PRIME KIM presets (XVI INI TubeKV)
+pulse_ms = 40.0             # TubeKVLength
+filter = "F1"               # KVFilter in the XVI INI
+anode_angle_deg = 14.0      # PLACEHOLDER: from Elekta service documentation
+inherent_al_mm = 2.5        # PLACEHOLDER: tuned so SpekPy HVL1 matches the Piranha HVL
+added_al_mm = 0.0           # extra tuning filtration, if needed
+measured_hvl1_mm_al = nan   # PLACEHOLDER: RTI Piranha, central axis, F1 in place
+measured_hvl2_mm_al = nan   # PLACEHOLDER
+air_kerma_per_mas_iso_mGy = nan  # PLACEHOLDER: free in air at isocentre, central axis
+spectrum_bin_keV = 1.0
+
+[geometry]
+sad_cm = 100.0              # source to rotation axis
+sid_cm = 153.6              # source to imager (XVI); not used for dose
+kv_offset_deg = 90.0        # kV source angle = XVI/MV gantry angle + 90 deg (Kaan, 2026-12-19)
+
+# Field size at isocentre for each cassette. PLACEHOLDER until film measurement.
+# x = lateral (fan, across the bowtie), z = longitudinal (cone).
+[collimator.S20]
+x1_cm = -13.85
+x2_cm = 13.85
+z1_cm = -13.85
+z2_cm = 13.85
+
+[collimator.M20]
+x1_cm = -13.85              # PLACEHOLDER: M20 is offset laterally; take from film
+x2_cm = 27.5
+z1_cm = -13.85
+z2_cm = 13.85
+
+[bowtie.F1]
+# Equivalent aluminium thickness (mm) versus lateral position projected to isocentre (cm).
+# PLACEHOLDER shape t(x) = t0 + a*x^2, capped at t_max, until fitted to the measured
+# in-air lateral profile and off-axis HVLs (Turner/McMillan method).
+t0_mm = 0.0
+a_mm_per_cm2 = 0.06
+t_max_mm = 12.0
+strip_width_cm = 1.0        # strip width at isocentre in the stepped TOPAS model
+distance_from_source_cm = 15.0
+
+[presets]
+# preset code -> [mA, cassette]; mAs per frame = mA * pulse_ms / 1000
+"13a"  = [40.0, "S20"]
+"13aa" = [40.0, "S20"]
+"12a"  = [25.0, "S20"]
+"12aa" = [25.0, "S20"]
+"12b"  = [25.0, "S20"]
+"12bb" = [25.0, "S20"]
+"4a"   = [40.0, "S20"]
+"4aa"  = [40.0, "S20"]
+"4bb"  = [40.0, "S20"]
+"4ee"  = [64.0, "S20"]
+"4c"   = [40.0, "M20"]
+"4cc"  = [40.0, "M20"]
+
+[simulation]
+angle_step_deg = 5.0
+histories_per_angle = 2_000_000

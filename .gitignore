@@ -1,0 +1,10 @@
+# Patient and machine data never go in this repo
+data/*
+!data/README.md
+runs/
+*.csv
+*.phsp
+*.header
+*.dcm
+__pycache__/
+.venv/

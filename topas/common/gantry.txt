@@ -1,0 +1,25 @@
+# Rotating kV source assembly.
+# The include that sets the angle defines d:Ge/Gantry/RotZ = -(kV source angle).
+# kV source angle phi (IEC) = XVI gantry angle + 90 deg. The source sits at
+# (SAD sin phi, SAD cos phi, 0): phi = 0 is above the patient, phi = 90 on the
+# viewer's right from the foot of the couch.
+s:Ge/Gantry/Type = "Group"
+s:Ge/Gantry/Parent = "World"
+d:Ge/Gantry/TransX = 0. cm
+d:Ge/Gantry/TransY = 0. cm
+d:Ge/Gantry/TransZ = 0. cm
+d:Ge/Gantry/RotX = 0. deg
+d:Ge/Gantry/RotY = 0. deg
+
+# Focal spot, SAD above isocentre in the gantry frame. Its local +z (beam
+# direction in TOPAS) must point at isocentre, so it is rotated by 90 deg about x.
+# tests/geometry_check.txt confirms the direction.
+d:Ge/KVFocus/SAD = 100. cm
+s:Ge/KVFocus/Type = "Group"
+s:Ge/KVFocus/Parent = "Gantry"
+d:Ge/KVFocus/TransX = 0. cm
+d:Ge/KVFocus/TransY = Ge/KVFocus/SAD cm
+d:Ge/KVFocus/TransZ = 0. cm
+d:Ge/KVFocus/RotX = 90. deg
+d:Ge/KVFocus/RotY = 0. deg
+d:Ge/KVFocus/RotZ = 0. deg

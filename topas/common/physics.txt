@@ -1,0 +1,12 @@
+# Low-energy photon/electron physics for 120 kV transport.
+# Livermore EM; production cut low enough that secondary electrons are tracked
+# to about 1 keV in tissue. Penelope (g4em-penelope) is the alternative to test.
+s:Ph/ListName = "KV"
+s:Ph/KV/Type = "Geant4_Modular"
+sv:Ph/KV/Modules = 1 "g4em-livermore"
+d:Ph/KV/CutForAllParticles = 0.01 mm
+d:Ph/KV/EMRangeMin = 100. eV
+d:Ph/KV/EMRangeMax = 200. keV
+b:Ph/KV/Fluorescence = "True"
+b:Ph/KV/Auger = "True"
+b:Ph/KV/PIXE = "False"

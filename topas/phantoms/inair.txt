@@ -1,0 +1,33 @@
+# Free-in-air reference: small air sphere-equivalent cylinder at isocentre on the
+# central axis, used to convert dose per history to dose per mAs:
+#   D [Gy/mAs] = D_sim [Gy/history] * K_meas [Gy/mAs] / K_sim [Gy/history]
+# A 1 cm long, 0.5 cm radius air volume; air-kerma ~ dose to air here because
+# there is no buildup issue at 120 kV and the volume is in the primary beam.
+s:Ge/AirRef/Type = "TsCylinder"
+s:Ge/AirRef/Parent = "World"
+s:Ge/AirRef/Material = "G4_AIR"
+d:Ge/AirRef/RMax = 0.5 cm
+d:Ge/AirRef/HL = 0.5 cm
+
+s:Sc/DAirRef/Quantity = "DoseToMedium"
+s:Sc/DAirRef/Component = "AirRef"
+s:Sc/DAirRef/OutputType = "csv"
+s:Sc/DAirRef/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DAirRef/Report = 2 "Sum" "Standard_Deviation"
+
+# Lateral in-air profile at isocentre (fan direction), 2 mm bins, for comparison
+# with the measured bowtie profile.
+s:Ge/AirProfile/Type = "TsBox"
+s:Ge/AirProfile/Parent = "World"
+s:Ge/AirProfile/Material = "G4_AIR"
+d:Ge/AirProfile/HLX = 16. cm
+d:Ge/AirProfile/HLY = 0.25 cm
+d:Ge/AirProfile/HLZ = 0.5 cm
+d:Ge/AirProfile/TransY = -3. cm
+i:Ge/AirProfile/XBins = 160
+
+s:Sc/DAirProfile/Quantity = "DoseToMedium"
+s:Sc/DAirProfile/Component = "AirProfile"
+s:Sc/DAirProfile/OutputType = "csv"
+s:Sc/DAirProfile/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DAirProfile/Report = 2 "Sum" "Standard_Deviation"

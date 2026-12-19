@@ -1,0 +1,3 @@
+# Generated from config/xvi.toml [collimator.S20] (field at isocentre 27.70 x 27.70 cm)
+d:So/KV/BeamAngularCutoffX = 7.8853 deg
+d:So/KV/BeamAngularCutoffY = 7.8853 deg
