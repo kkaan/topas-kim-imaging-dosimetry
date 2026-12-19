@@ -54,33 +54,42 @@ d:Ge/ChLeft/HL = 5. cm
 d:Ge/ChLeft/TransX = -15. cm
 d:Ge/ChLeft/TransY = 0. cm
 
-# Dose to air in each cavity. The run generator (scripts/make_runs.py) writes
+# Air collision kerma in each cavity from a photon track-length estimator (TLE):
+# an analogue DoseToMedium score in a 13 cm3 air cavity gets only a handful of
+# interactions per million histories. TLE kerma ~ dose in the cavity at 120 kV
+# (secondary electron ranges are well under the cavity size).
+# The run generator (scripts/make_runs.py) writes
 # the OutputFile line for each scorer, because each angle needs its own file.
-s:Sc/DCentre/Quantity = "DoseToMedium"
+s:Sc/DCentre/Quantity = "TrackLengthEstimator"
+sv:Sc/DCentre/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DCentre/Component = "ChCentre"
 s:Sc/DCentre/OutputType = "csv"
 s:Sc/DCentre/IfOutputFileAlreadyExists = "Overwrite"
 sv:Sc/DCentre/Report = 2 "Sum" "Standard_Deviation"
 
-s:Sc/DTop/Quantity = "DoseToMedium"
+s:Sc/DTop/Quantity = "TrackLengthEstimator"
+sv:Sc/DTop/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DTop/Component = "ChTop"
 s:Sc/DTop/OutputType = "csv"
 s:Sc/DTop/IfOutputFileAlreadyExists = "Overwrite"
 sv:Sc/DTop/Report = 2 "Sum" "Standard_Deviation"
 
-s:Sc/DRight/Quantity = "DoseToMedium"
+s:Sc/DRight/Quantity = "TrackLengthEstimator"
+sv:Sc/DRight/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DRight/Component = "ChRight"
 s:Sc/DRight/OutputType = "csv"
 s:Sc/DRight/IfOutputFileAlreadyExists = "Overwrite"
 sv:Sc/DRight/Report = 2 "Sum" "Standard_Deviation"
 
-s:Sc/DBottom/Quantity = "DoseToMedium"
+s:Sc/DBottom/Quantity = "TrackLengthEstimator"
+sv:Sc/DBottom/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DBottom/Component = "ChBottom"
 s:Sc/DBottom/OutputType = "csv"
 s:Sc/DBottom/IfOutputFileAlreadyExists = "Overwrite"
 sv:Sc/DBottom/Report = 2 "Sum" "Standard_Deviation"
 
-s:Sc/DLeft/Quantity = "DoseToMedium"
+s:Sc/DLeft/Quantity = "TrackLengthEstimator"
+sv:Sc/DLeft/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DLeft/Component = "ChLeft"
 s:Sc/DLeft/OutputType = "csv"
 s:Sc/DLeft/IfOutputFileAlreadyExists = "Overwrite"

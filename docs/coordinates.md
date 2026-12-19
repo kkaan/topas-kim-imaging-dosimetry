@@ -14,9 +14,7 @@
 | +y | +Z | up (anterior) |
 | +z | −Y | away from the gantry (towards the feet) |
 
-The rotation axis is TOPAS z, isocentre is the origin. The focal spot for kV angle φ is at (SAD sin φ, SAD cos φ, 0), which the run files set with `d:Ge/Gantry/RotZ = -φ`.
-
-The sign of `RotZ` and the `RotX = 90°` that points the beam at isocentre still need a geometry check run (dose in a small box at the expected entrance side) before the first real result.
+The rotation axis is TOPAS z, isocentre is the origin. The focal spot for kV angle φ is at (SAD sin φ, SAD cos φ, 0), which the run files set with `d:Ge/Gantry/RotZ = φ` (TOPAS rotations act on the frame, so the sign is the opposite of what you'd guess). The focal-spot group uses `RotX = -90°` so the beam points at isocentre. Both were confirmed by the geometry check in `docs/test-runs.md`.
 
 ## Still to measure (RTI Piranha, expected within a couple of weeks)
 

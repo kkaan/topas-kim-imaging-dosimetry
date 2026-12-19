@@ -6,7 +6,6 @@ s:Ph/KV/Type = "Geant4_Modular"
 sv:Ph/KV/Modules = 1 "g4em-livermore"
 d:Ph/KV/CutForAllParticles = 0.01 mm
 d:Ph/KV/EMRangeMin = 100. eV
-d:Ph/KV/EMRangeMax = 200. keV
 b:Ph/KV/Fluorescence = "True"
 b:Ph/KV/Auger = "True"
 b:Ph/KV/PIXE = "False"

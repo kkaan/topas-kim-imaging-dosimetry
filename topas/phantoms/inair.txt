@@ -1,15 +1,16 @@
 # Free-in-air reference: small air sphere-equivalent cylinder at isocentre on the
 # central axis, used to convert dose per history to dose per mAs:
 #   D [Gy/mAs] = D_sim [Gy/history] * K_meas [Gy/mAs] / K_sim [Gy/history]
-# A 1 cm long, 0.5 cm radius air volume; air-kerma ~ dose to air here because
-# there is no buildup issue at 120 kV and the volume is in the primary beam.
+# A 1 cm long, 0.5 cm radius air volume scored as air collision kerma (TLE),
+# the quantity the Piranha / chamber measures free in air.
 s:Ge/AirRef/Type = "TsCylinder"
 s:Ge/AirRef/Parent = "World"
 s:Ge/AirRef/Material = "G4_AIR"
 d:Ge/AirRef/RMax = 0.5 cm
 d:Ge/AirRef/HL = 0.5 cm
 
-s:Sc/DAirRef/Quantity = "DoseToMedium"
+s:Sc/DAirRef/Quantity = "TrackLengthEstimator"
+sv:Sc/DAirRef/OnlyIncludeParticlesNamed = 1 "gamma"
 s:Sc/DAirRef/Component = "AirRef"
 s:Sc/DAirRef/OutputType = "csv"
 s:Sc/DAirRef/IfOutputFileAlreadyExists = "Overwrite"

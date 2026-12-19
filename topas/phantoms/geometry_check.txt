@@ -1,0 +1,17 @@
+# Geometry check: 32 x 32 x 10 cm water box at isocentre with an 8 mm dose grid in
+# the x-y (axial) plane. The entrance surface must face the kV source:
+# kV 0 deg -> hottest row at +y (top); kV 90 deg -> hottest column at +x (right from the foot).
+s:Ge/GeoBox/Type = "TsBox"
+s:Ge/GeoBox/Parent = "World"
+s:Ge/GeoBox/Material = "G4_WATER"
+d:Ge/GeoBox/HLX = 16. cm
+d:Ge/GeoBox/HLY = 16. cm
+d:Ge/GeoBox/HLZ = 5. cm
+i:Ge/GeoBox/XBins = 40
+i:Ge/GeoBox/YBins = 40
+
+s:Sc/DGeo/Quantity = "DoseToMedium"
+s:Sc/DGeo/Component = "GeoBox"
+s:Sc/DGeo/OutputType = "csv"
+s:Sc/DGeo/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/DGeo/Report = 1 "Sum"

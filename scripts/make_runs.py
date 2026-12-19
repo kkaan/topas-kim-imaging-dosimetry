@@ -88,6 +88,10 @@ def scorers_in(path):
     return sorted(set(names))
 
 
+def tle_scorers_in(path):
+    return re.findall(r'^s:Sc/(\w+)/Quantity = "TrackLengthEstimator"', path.read_text(), flags=re.M)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phantom", required=True, help="file stem in topas/phantoms/")
@@ -120,13 +124,20 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     scorers = scorers_in(phantom)
 
+    # TOPAS treats several files on one includeFile line as separate chains and refuses
+    # a parameter that two chains both inherit from the defaults, so merge everything
+    # into one base file per run set.
+    base = outdir / "base.txt"
+    base.write_text("".join(f"# ---- {p.relative_to(ROOT)}\n{p.read_text()}\n" for p in includes))
+
     for k, phi in enumerate(angles):
         stem = f"{tag}_kv{phi:05.1f}"
         body = [f"# {stem}: kV source angle {phi} deg IEC (XVI gantry {(phi - cfg['geometry']['kv_offset_deg']) % 360:.1f} deg)",
-                "includeFile = " + " ".join(str(p) for p in includes),
-                f"d:Ge/Gantry/RotZ = {-phi:.3f} deg",
+                f"includeFile = {base}",
+                f"d:Ge/Gantry/RotZ = {phi:.3f} deg",
                 f"i:So/KV/NumberOfHistoriesInRun = {hist}",
                 f"i:Ts/Seed = {1000 + k}"]
+        body += [f's:Sc/{s}/InputFile = "{TOPAS / "data" / "Muen.dat"}"' for s in tle_scorers_in(phantom)]
         body += [f's:Sc/{s}/OutputFile = "{outdir / (stem + "_" + s)}"' for s in scorers]
         (outdir / f"{stem}.txt").write_text("\n".join(body) + "\n")
     print(f"wrote {len(angles)} run files to {outdir}")
